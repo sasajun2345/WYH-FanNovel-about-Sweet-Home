@@ -1,0 +1,114 @@
+/* 纸房子风格主题系统 - 黑白像素 + 蓝白结局 */
+
+:root {
+    /* 黑白灰阶 - 压抑、像素风 */
+    --bw-primary: #888888;
+    --bw-secondary: #555555;
+    --bw-bg: #0a0a0a;
+    --bw-bg-gradient: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 50%, #111111 100%);
+    --bw-text: #d4d4d4;
+    --bw-text-secondary: #888888;
+    --bw-glow: rgba(136, 136, 136, 0.25);
+    --bw-particle: rgba(160, 160, 160, 0.35);
+    
+    /* 深黑 - 焦虑场景 */
+    --anxiety-bg: #050505;
+    --anxiety-bg-gradient: linear-gradient(180deg, #050505 0%, #0a0a0a 100%);
+    --anxiety-particle: rgba(80, 80, 80, 0.25);
+    
+    /* 蓝白 - 结局恢复色彩 */
+    --blue-primary: #60a5fa;
+    --blue-secondary: #93c5fd;
+    --blue-bg: #0f172a;
+    --blue-bg-gradient: linear-gradient(180deg, #0f172a 0%, #1e3a5f 30%, #3b82f6 60%, #93c5fd 80%, #dbeafe 100%);
+    --blue-text: #e0f2fe;
+    --blue-text-secondary: #93c5fd;
+    --blue-glow: rgba(96, 165, 250, 0.4);
+    --blue-particle: rgba(147, 197, 253, 0.5);
+    
+    /* 默认黑白 */
+    --current-primary: var(--bw-primary);
+    --current-bg: var(--bw-bg);
+    --current-bg-gradient: var(--bw-bg-gradient);
+    --current-text: var(--bw-text);
+    --current-text-secondary: var(--bw-text-secondary);
+    --current-glow: var(--bw-glow);
+    --current-particle: var(--bw-particle);
+}
+
+/* 黑白主题（场景1、2） */
+.theme-cold {
+    --current-primary: var(--bw-primary);
+    --current-bg: var(--bw-bg);
+    --current-bg-gradient: var(--bw-bg-gradient);
+    --current-text: var(--bw-text);
+    --current-text-secondary: var(--bw-text-secondary);
+    --current-glow: var(--bw-glow);
+    --current-particle: var(--bw-particle);
+    
+    background: var(--current-bg-gradient) !important;
+    color: var(--current-text);
+}
+
+/* 焦虑深黑主题（场景3） */
+.theme-anxiety {
+    --current-primary: #555555;
+    --current-bg: var(--anxiety-bg);
+    --current-bg-gradient: var(--anxiety-bg-gradient);
+    --current-text: #999999;
+    --current-text-secondary: #666666;
+    --current-glow: rgba(80, 80, 80, 0.15);
+    --current-particle: var(--anxiety-particle);
+    
+    background: var(--current-bg-gradient) !important;
+    color: var(--current-text);
+}
+
+/* 冷暖交织 → 黑白交织（场景2） */
+.theme-mixed {
+    background: linear-gradient(90deg,
+        #0a0a0a 0%,
+        #1a1a1a 30%,
+        #333333 50%,
+        #1a1a1a 70%,
+        #0a0a0a 100%
+    ) !important;
+    color: #d4d4d4;
+    min-height: 100vh;
+}
+
+/* 蓝白主题（场景4 - 恢复色彩） */
+.theme-warm {
+    --current-primary: var(--blue-primary);
+    --current-bg: var(--blue-bg);
+    --current-bg-gradient: var(--blue-bg-gradient);
+    --current-text: var(--blue-text);
+    --current-text-secondary: var(--blue-text-secondary);
+    --current-glow: var(--blue-glow);
+    --current-particle: var(--blue-particle);
+    
+    background: var(--current-bg-gradient) !important;
+    color: var(--current-text);
+}
+
+/* 文字高亮效果 */
+.text-glow {
+    text-shadow: 0 0 20px var(--current-glow);
+}
+
+/* 情感强调 - 蓝白 */
+.emphasis-warm {
+    color: var(--blue-primary);
+    text-shadow: 0 0 30px var(--blue-glow);
+}
+
+/* 情感强调 - 灰白 */
+.emphasis-cold {
+    color: var(--bw-primary);
+    text-shadow: 0 0 20px var(--bw-glow);
+}
+
+/* 过渡效果 */
+.theme-transition {
+    transition: background 1.5s ease-in-out, color 1s ease;
+}

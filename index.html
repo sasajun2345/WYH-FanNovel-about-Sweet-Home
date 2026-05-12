@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《無用話》——交互小说体验作品</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/special-effects.css">
+</head>
+<body class="theme-cold overflow-hidden">
+    <!-- 粒子背景画布 -->
+    <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- 介绍页覆盖层 -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center">
+        <div class="intro-content max-w-2xl px-8 text-center">
+            <h1 class="intro-title text-2xl md:text-3xl mb-8 opacity-0"><span id="typewriter-text"></span><span id="typewriter-cursor" class="typewriter-cursor"></span></h1>
+            <div class="intro-notes text-sm md:text-base leading-loose opacity-0 space-y-3">
+                <p>《纸房子》同人</p>
+                <p>无用话缩写 wyh 即王艺菡</p>
+                <p>疫情背景 没有重病与死亡 就当随笔看吧！</p>
+                <p>就打了一个结局就激情速写 所以不可避免的一些OOC（感谢谅解）</p>
+                <p>食用建议搭配BGM：《Broken Love》威神V/WayV</p>
+            </div>
+            <div class="intro-button-wrap mt-12 opacity-0">
+                <button id="enter-btn" class="enter-btn">不要走</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <main id="main-container" class="relative w-full h-screen" style="display:none;">
+        
+        <!-- 场景1: 封控日常 -->
+        <section id="scene-1" class="scene absolute inset-0 flex items-center justify-center opacity-100">
+            <div class="hotspots-container"></div>
+            <div class="scene-content text-center max-w-3xl px-8" style="z-index: 15;">
+                <div class="poem-text text-2xl md:text-3xl leading-relaxed mb-12"></div>
+                <div class="hint-text text-sm opacity-50 mt-8">点击光点探索故事</div>
+            </div>
+        </section>
+        
+        <!-- 场景2: 跨国牵挂 -->
+        <section id="scene-2" class="scene absolute inset-0 flex items-center justify-center opacity-0 pointer-events-none">
+            <div class="hotspots-container"></div>
+            <div class="scene-content text-center max-w-3xl px-8" style="z-index: 15;">
+                <div class="poem-text text-2xl md:text-3xl leading-relaxed mb-12"></div>
+            </div>
+        </section>
+        
+        <!-- 场景3: 失联焦虑 -->
+        <section id="scene-3" class="scene absolute inset-0 flex items-center justify-center opacity-0 pointer-events-none">
+            <div class="hotspots-container"></div>
+            <div class="scene-content text-center max-w-3xl px-8" style="z-index: 15;">
+                <div class="poem-text text-2xl md:text-3xl leading-relaxed mb-12"></div>
+            </div>
+        </section>
+        
+        <!-- 场景4: 重逢告白 -->
+        <section id="scene-4" class="scene absolute inset-0 flex items-center justify-center opacity-0 pointer-events-none">
+            <div class="hotspots-container"></div>
+            <div class="scene-content text-center max-w-3xl px-8" style="z-index: 15;">
+                <div class="poem-text text-2xl md:text-3xl leading-relaxed mb-12"></div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- 场景导航指示器 -->
+    <nav class="fixed right-8 top-1/2 -translate-y-1/2 z-40 space-y-4">
+        <button data-scene="1" class="scene-dot w-3 h-3 rounded-full bg-current opacity-30 hover:opacity-100 transition-all duration-300"></button>
+        <button data-scene="2" class="scene-dot w-3 h-3 rounded-full bg-current opacity-30 hover:opacity-100 transition-all duration-300"></button>
+        <button data-scene="3" class="scene-dot w-3 h-3 rounded-full bg-current opacity-30 hover:opacity-100 transition-all duration-300"></button>
+        <button data-scene="4" class="scene-dot w-3 h-3 rounded-full bg-current opacity-30 hover:opacity-100 transition-all duration-300"></button>
+    </nav>
+    
+    <!-- 进度指示 -->
+    <div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 text-sm opacity-50">
+        <span id="scene-indicator">1 / 4</span>
+    </div>
+
+    <!-- 背景音乐 -->
+    <audio id="bgm" loop preload="auto">
+        <source src="assets/broken-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 音效音频 -->
+    <audio id="sfx-heartbeat" loop preload="auto">
+        <source src="assets/heartbeat.wav" type="audio/wav">
+    </audio>
+    <audio id="sfx-phone" preload="auto">
+        <source src="assets/phone.wav" type="audio/wav">
+    </audio>
+    <audio id="sfx-conflict" loop preload="auto">
+        <source src="assets/conflict.wav" type="audio/wav">
+    </audio>
+
+    <!-- BGM 控制器 -->
+    <div id="bgm-control" class="fixed top-6 right-6 z-[60] flex items-center gap-3">
+        <div id="bgm-volume-wrap" class="volume-wrap opacity-0 pointer-events-none">
+            <span class="volume-label">BGM</span>
+            <input type="range" id="bgm-volume-slider" class="volume-slider" min="0" max="100" value="50" orient="horizontal">
+        </div>
+        <button id="bgm-btn" class="music-btn" title="背景音乐">
+            <svg class="music-icon spinning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- 音效控制器 -->
+    <div id="sfx-control" class="fixed top-20 right-6 z-[60] flex items-center gap-3">
+        <div id="sfx-volume-wrap" class="volume-wrap opacity-0 pointer-events-none">
+            <span class="volume-label">音效</span>
+            <input type="range" id="sfx-volume-slider" class="volume-slider" min="0" max="100" value="50" orient="horizontal">
+        </div>
+        <button id="sfx-btn" class="music-btn" title="音效">
+            <svg class="music-icon paused" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- 过渡遮罩 -->
+    <div id="transition-mask" class="fixed inset-0 bg-black z-50 pointer-events-none opacity-0"></div>
+
+    <script src="js/scenes.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

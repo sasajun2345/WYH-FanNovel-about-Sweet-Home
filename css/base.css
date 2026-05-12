@@ -1,0 +1,284 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Noto Serif SC', serif;
+    overflow: hidden;
+    transition: background-color 1.5s ease, color 1.5s ease;
+}
+
+/* 场景基础样式 */
+.scene {
+    transition: opacity 0.8s ease;
+}
+
+.scene-content {
+    position: relative;
+}
+
+/* 诗歌文字样式 */
+.poem-text {
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: 0.05em;
+}
+
+.poem-text .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* 热点容器 - 固定在页面底部，页码上方 */
+.hotspots-container {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 0 20px;
+}
+
+.hotspots-container .hotspot {
+    pointer-events: auto;
+}
+
+/* 场景内容在热点下方 */
+.scene-content {
+    position: relative;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.scene-content .poem-text,
+.scene-content .hint-text {
+    pointer-events: auto;
+}
+
+/* 热点样式 */
+.hotspot {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    z-index: 30;
+    flex-shrink: 0;
+}
+
+.hotspot:hover {
+    transform: scale(1.2);
+}
+
+.hotspot::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--current-primary) 0%, transparent 70%);
+    animation: pulse 2s infinite;
+}
+
+.hotspot::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--current-primary);
+}
+
+/* 导航点样式 */
+.scene-dot {
+    transition: all 0.3s ease;
+    background: var(--current-text-secondary) !important;
+}
+
+.scene-dot.active {
+    opacity: 1;
+    transform: scale(1.3);
+    background: var(--current-primary) !important;
+}
+
+/* 提示文字 */
+.hint-text {
+    animation: fadeInOut 2s infinite;
+}
+
+/* 介绍页样式 */
+#intro-overlay {
+    background: linear-gradient(180deg, #0a0a0a 0%, #111111 50%, #0a0a0a 100%);
+    color: var(--bw-text, #d4d4d4);
+}
+
+.intro-title {
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: #e0e0e0;
+    text-shadow: 0 0 20px rgba(136, 136, 136, 0.3);
+}
+
+.intro-notes p {
+    color: #999;
+    letter-spacing: 0.05em;
+}
+
+/* 进入按钮 */
+.enter-btn {
+    position: relative;
+    padding: 14px 48px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    color: #d4d4d4;
+    background: transparent;
+    border: 1px solid rgba(136, 136, 136, 0.4);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    animation: btnFloat 3s ease-in-out infinite;
+}
+
+.enter-btn:hover {
+    color: #ffffff;
+    border-color: rgba(200, 200, 200, 0.7);
+    box-shadow: 0 0 20px rgba(136, 136, 136, 0.2), 0 0 40px rgba(136, 136, 136, 0.1);
+    animation: btnFloatHover 1.5s ease-in-out infinite;
+}
+
+.enter-btn:active {
+    transform: scale(0.97);
+}
+
+/* 音乐控制按钮 */
+.music-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--current-text-secondary, #888);
+    transition: color 0.3s ease;
+}
+
+.music-btn:hover {
+    color: var(--current-primary, #ccc);
+}
+
+.music-icon {
+    width: 28px;
+    height: 28px;
+}
+
+/* 旋转动画 - 播放中 */
+.music-icon.spinning {
+    animation: spin360 3s linear infinite;
+}
+
+/* 暂停时停止旋转 */
+.music-icon.paused {
+    animation-play-state: paused;
+}
+
+/* 音量滑块容器 */
+.volume-wrap {
+    transition: opacity 0.3s ease;
+}
+
+.volume-wrap.visible {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* 音量滑块样式 */
+.volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 80px;
+    height: 3px;
+    background: rgba(136, 136, 136, 0.4);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--current-primary, #888);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--current-primary, #888);
+    border: none;
+    cursor: pointer;
+}
+
+/* 音量标签 */
+.volume-label {
+    display: block;
+    font-size: 10px;
+    color: var(--current-primary, #888);
+    text-align: center;
+    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+}
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .poem-text {
+        font-size: 1.25rem;
+        line-height: 1.8;
+    }
+    
+    .scene-content {
+        padding: 0 1.5rem;
+    }
+}
+
+/* 减少动画选项 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

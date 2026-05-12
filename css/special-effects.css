@@ -1,0 +1,429 @@
+/* 特殊场景效果样式 */
+
+/* ==================== 微信聊天界面 ==================== */
+.wechat-bg {
+    background: linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 100%) !important;
+}
+
+.wechat-container {
+    max-width: 400px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 20px;
+    background: rgba(30, 30, 30, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.wechat-header {
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.wechat-bubble {
+    max-width: 75%;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    position: relative;
+    animation: bubblePop 0.3s ease-out;
+}
+
+.wechat-bubble-left {
+    background: #3e3e3e;
+    color: #fff;
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+}
+
+.wechat-bubble-right {
+    background: #95ec69;
+    color: #000;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.wechat-bubble-system {
+    background: rgba(255, 255, 255, 0.1);
+    color: #888;
+    text-align: center;
+    margin: 15px auto;
+    font-size: 13px;
+    max-width: 60%;
+}
+
+/* 旁白漂浮文字 */
+.wechat-narrator {
+    color: rgba(180, 180, 180, 0.8);
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+    padding: 15px 20px;
+    margin: 20px 0;
+    line-height: 1.8;
+    animation: fadeInFloat 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+/* 系统消息（如"对方未接听"） */
+.wechat-system-msg {
+    color: #ff3b30;
+    font-size: 13px;
+    text-align: center;
+    padding: 8px 16px;
+    margin: 10px auto;
+    background: rgba(255, 59, 48, 0.1);
+    border-radius: 12px;
+    max-width: 70%;
+    animation: fadeInFloat 0.4s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bubblePop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ==================== 网课界面 ==================== */
+.online-class-bg {
+    background: #0a0a0a !important;
+}
+
+.online-class-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+}
+
+.online-class-header {
+    background: #2a2a2a;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #333;
+}
+
+.online-class-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.online-class-dot:nth-child(2) { background: #febc2e; }
+.online-class-dot:nth-child(3) { background: #28c840; }
+
+.online-class-title {
+    color: #888;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+.online-class-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 15px;
+    background: #0a0a0a;
+}
+
+.online-class-video {
+    aspect-ratio: 4/3;
+    background: #1e1e1e;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.online-class-video.blur {
+    filter: blur(8px) grayscale(100%);
+}
+
+.online-class-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+}
+
+.online-class-avatar.asleep {
+    background: #333;
+    opacity: 0.5;
+}
+
+.online-class-name {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* ==================== 黑白像素风 ==================== */
+.pixel-bg {
+    background-color: #000 !important;
+    image-rendering: pixelated;
+    position: relative;
+}
+
+/* 像素模式背景图层 */
+.pixel-bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(6px) grayscale(80%) brightness(0.4);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.pixel-text {
+    font-family: 'Courier New', monospace;
+    color: #fff;
+    text-shadow: 2px 2px 0 #333;
+    line-height: 1.8;
+}
+
+.pixel-text.glitch {
+    animation: glitch 0.3s infinite;
+}
+
+@keyframes glitch {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(2px, -2px); }
+    60% { transform: translate(-2px, -2px); }
+    80% { transform: translate(2px, 2px); }
+}
+
+/* ==================== 手机震动效果 ==================== */
+.phone-vibrate {
+    animation: vibrate 0.1s linear infinite;
+}
+
+@keyframes vibrate {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(2px, 2px); }
+    50% { transform: translate(-2px, -2px); }
+    75% { transform: translate(2px, -2px); }
+}
+
+.phone-screen {
+    max-width: 350px;
+    width: 90%;
+    margin: 0 auto;
+    background: #000;
+    border: 8px solid #333;
+    border-radius: 30px;
+    padding: 30px 20px;
+    position: relative;
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+}
+
+.phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 25px;
+    background: #333;
+    border-radius: 0 0 15px 15px;
+}
+
+.phone-call-screen {
+    text-align: center;
+    color: #fff;
+    padding: 40px 0;
+}
+
+.phone-caller-name {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.phone-status {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.phone-call-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.phone-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.phone-btn-decline {
+    background: #ff3b30;
+}
+
+.phone-btn-accept {
+    background: #34c759;
+}
+
+/* ==================== 未接来电列表 ==================== */
+.missed-calls {
+    background: rgba(255, 59, 48, 0.1);
+    border-left: 3px solid #ff3b30;
+    padding: 15px 20px;
+    margin: 10px 0;
+}
+
+.missed-call-item {
+    color: #ff3b30;
+    font-size: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 59, 48, 0.2);
+    animation: slideIn 0.3s ease-out;
+}
+
+.missed-call-item:last-child {
+    border-bottom: none;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* ==================== 冲突场景特效 ==================== */
+.conflict-bg {
+    background: #000 !important;
+    animation: flash 0.5s ease-in-out;
+}
+
+@keyframes flash {
+    0%, 100% { background: #000 !important; }
+    50% { background: #300 !important; }
+}
+
+.shake-text {
+    animation: shakeIntense 0.5s ease-in-out;
+}
+
+@keyframes shakeIntense {
+    0%, 100% { transform: translateX(0); }
+    10% { transform: translateX(-5px) rotate(-1deg); }
+    20% { transform: translateX(5px) rotate(1deg); }
+    30% { transform: translateX(-5px) rotate(-1deg); }
+    40% { transform: translateX(5px) rotate(1deg); }
+    50% { transform: translateX(-3px) rotate(-0.5deg); }
+    60% { transform: translateX(3px) rotate(0.5deg); }
+    70% { transform: translateX(-2px); }
+    80% { transform: translateX(2px); }
+    90% { transform: translateX(-1px); }
+}
+
+/* ==================== 场景过渡遮罩 ==================== */
+.scene-effect-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.scene-effect-overlay.active {
+    opacity: 1;
+}
+
+/* ==================== 结局页面 ==================== */
+.ending-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, #0a0a0a 0%, #111 50%, #0a0a0a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+}
+
+.ending-content {
+    text-align: center;
+}
+
+.ending-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 72px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+    margin-bottom: 60px;
+}
+
+.ending-btn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.7);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 16px 48px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ending-btn:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+    .ending-text {
+        font-size: 48px;
+    }
+    .ending-btn {
+        font-size: 16px;
+        padding: 14px 36px;
+    }
+}
